@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>USA Address Generator</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 650px;
+            background: white;
+            border-radius: 18px;
+            padding: 35px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+        }
+
+        h1 {
+            margin-top: 0;
+            text-align: center;
+            color: #1f2937;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #6b7280;
+            margin-bottom: 30px;
+        }
+
+        .address-card {
+            display: none;
+            background: #f8fafc;
+            border: 1px solid #e5e7eb;
+            border-radius: 14px;
+            padding: 22px;
+            margin-bottom: 20px;
+        }
+
+        .field {
+            margin-bottom: 16px;
+        }
+
+        .label {
+            font-size: 12px;
+            color: #6b7280;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .value {
+            font-size: 17px;
+            font-weight: 600;
+            color: #111827;
+            word-break: break-word;
+        }
+
+        button {
+            width: 100%;
+            border: none;
+            border-radius: 10px;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        #generateBtn {
+            background: #111827;
+            color: white;
+        }
+
+        #generateBtn:hover {
+            background: #374151;
+        }
+
+        #copyBtn {
+            background: #e5e7eb;
+            color: #111827;
+        }
+
+        #copyBtn:hover {
+            background: #d1d5db;
+        }
+
+        .notice {
+            margin-top: 20px;
+            padding: 12px;
+            border-radius: 8px;
+            background: #fff7ed;
+            color: #9a3412;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 25px;
+            color: #9ca3af;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>USA Address Generator</h1>
+
+    <p class="subtitle">
+        Random US-format test data generator
+    </p >
+
+    <div id="addressCard" class="address-card">
+
+        <div class="field">
+            <div class="label">Full Name</div>
+            <div id="name" class="value"></div>
+        </div>
+
+        <div class="field">
+            <div class="label">Street Address</div>
+            <div id="street" class="value"></div>
+        </div>
+
+        <div class="field">
+            <div class="label">Apartment</div>
+            <div id="apartment" class="value"></div>
+        </div>
+
+        <div class="field">
+            <div class="label">City</div>
+            <div id="city" class="value"></div>
+        </div>
+
+        <div class="field">
+            <div class="label">State</div>
+            <div id="state" class="value"></div>
+        </div>
+
+        <div class="field">
+            <div class="label">ZIP Code</div>
+            <div id="zip" class="value"></div>
+        </div>
+
+        <div class="field">
+            <div class="label">Phone</div>
+            <div id="phone" class="value"></div>
+        </div>
+
+        <div class="field">
+            <div class="label">Country</div>
+            <div class="value">United States</div>
+        </div>
+
+    </div>
+
+    <button id="generateBtn">
+        Generate Address
+    </button>
+
+    <button id="copyBtn">
+        Copy Address
+    </button>
+
+    <div class="notice">
+        ⚠️ Test data only. The generated information is intended for
+        software testing, demos and development.
+    </div>
+
+    <footer>
+        Author: Ellen Xu 2000
+    </footer>
+
+</div>
+
+<script>
+
+const firstNames = [
+    "James",
+    "Michael",
+    "John",
+    "Robert",
+    "William",
+    "David",
+    "Daniel",
+    "Matthew",
+    "Christopher",
+    "Andrew",
+    "Emily",
+    "Olivia",
+    "Emma",
+    "Sophia",
+    "Ava",
+    "Mia",
+    "Charlotte",
+    "Amelia"
+];
+
+const lastNames = [
+    "Smith",
+    "Johnson",
+    "Williams",
+    "Brown",
+    "Jones",
+    "Miller",
+    "Davis",
+    "Wilson",
+    "Anderson",
+    "Taylor",
+    "Thomas",
+    "Moore",
+    "Jackson",
+    "Martin",
+    "Lee"
+];
+
+/*
+    These are fictional test-address datasets.
+    They use US formatting but are not intended to represent
+    real residential addresses.
+*/
+
+const locations = [
+
+    {
+        city: "Portland",
+        state: "Oregon",
+        abbreviation: "OR",
+        zip: "97200"
+    },
+
+    {
+        city: "Seattle",
+        state: "Washington",
+        abbreviation: "WA",
+        zip: "98100"
+    },
+
+    {
+        city: "Austin",
+        state: "Texas",
+        abbreviation: "TX",
+        zip: "78700"
+    },
+
+    {
+        city: "Denver",
+        state: "Colorado",
+        abbreviation: "CO",
+        zip: "80200"
+    },
+
+    {
+        city: "Phoenix",
+        state: "Arizona",
+        abbreviation: "AZ",
+        zip: "85000"
+    },
+
+    {
+        city: "Boston",
+        state: "Massachusetts",
+        abbreviation: "MA",
+        zip: "02100"
+    },
+
+    {
+        city: "Chicago",
+        state: "Illinois",
+        abbreviation: "IL",
+        zip: "60600"
+    },
+
+    {
+        city: "Miami",
+        state: "Florida",
+        abbreviation: "FL",
+        zip: "33100"
+    }
+
+];
+
+const streetNames = [
+    "Maple",
+    "Oak",
+    "Pine",
+    "Cedar",
+    "Washington",
+    "Lincoln",
+    "Lake",
+    "River",
+    "Sunset",
+    "Park"
+];
+
+const streetTypes = [
+    "Street",
+    "Avenue",
+    "Road",
+    "Drive",
+    "Lane",
+    "Boulevard"
+];
+
+function randomItem(array) {
+    return array[Math.floor(Math.random() * array.length)];
+}
+
+function randomNumber(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+function generateAddress() {
+
+    const firstName = randomItem(firstNames);
+    const lastName = randomItem(lastNames);
+
+    const location = randomItem(locations);
+
+    const streetNumber = randomNumber(100, 9999);
+
+    const streetName = randomItem(streetNames);
+
+    const streetType = randomItem(streetTypes);
+
+    const apartmentNumber = randomNumber(1, 999);
+
+    const phoneArea = randomNumber(200, 999);
+    const phonePrefix = randomNumber(200, 999);
+    const phoneLine = randomNumber(1000, 9999);
+
+    document.getElementById("name").textContent =
+        firstName + " " + lastName;
+
+    document.getElementById("street").textContent =
+        streetNumber + " " +
+        streetName + " " +
+        streetType;
+
+    document.getElementById("apartment").textContent =
+        "Apt " + apartmentNumber;
+
+    document.getElementById("city").textContent =
+        location.city;
+
+    document.getElementById("state").textContent =
+        location.state +
+        " (" +
+        location.abbreviation +
+        ")";
+
+    /*
+        ZIP shown here is intentionally a test placeholder.
+    */
+
+    document.getElementById("zip").textContent =
+        location.zip;
+
+    document.getElementById("phone").textContent =
+        "(" +
+        phoneArea +
+        ") " +
+        phonePrefix +
+        "-" +
+        phoneLine;
+
+    document.getElementById("addressCard").style.display =
+        "block";
+}
+
+document.getElementById("generateBtn")
+    .addEventListener("click", generateAddress);
+
+
+document.getElementById("copyBtn")
+    .addEventListener("click", function () {
+
+        const name =
+            document.getElementById("name").textContent;
+
+        const street =
+            document.getElementById("street").textContent;
+
+        const apartment =
+            document.getElementById("apartment").textContent;
+
+        const city =
+            document.getElementById("city").textContent;
+
+        const state =
+            document.getElementById("state").textContent;
+
+        const zip =
+            document.getElementById("zip").textContent;
+
+        const phone =
+            document.getElementById("phone").textContent;
+
+        const address =
+`${name}
+${street}
+${apartment}
+${city}, ${state} ${zip}
+United States
+Phone: ${phone}`;
+
+        navigator.clipboard.writeText(address)
+            .then(function () {
+                alert("Address copied!");
+            })
+            .catch(function () {
+                alert("Copy failed. Please copy manually.");
+            });
+
+    });
+
+</script>
+
+</body>
+</html>
